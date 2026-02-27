@@ -1,0 +1,53 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Unit test / coverage reports
+htmlcov/
+.coverage
+.pytest_cache/
+
+# Environments
+.env
+.venv
+env/
+venv/
+
+# mypy / ruff
+.mypy_cache/
+.ruff_cache/
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific
+*.log
+runs/           # YOLO training runs
+weights/        # Custom model weights
+*.pt            # PyTorch model files (except tracked ones)
+!yolov8n.pt     # Keep default model if checked in
+
+# Uploaded images (temporary)
+uploads/
+temp/
+
+# LinkedIn (local only)
+LinkedIn/
+
+# uv
+.python-version
