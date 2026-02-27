@@ -16,12 +16,6 @@
 - **80+ Object Classes**: Detects people, vehicles, animals, food, electronics, and more
 - **Category Visualization**: Color-coded results by object type
 
-## Demo
-
-| Web Interface | Detection Results |
-|---------------|-------------------|
-| ![app](assets/demo-app.png) | ![results](assets/demo-results.png) |
-
 ---
 
 ## Quick Start
@@ -46,11 +40,13 @@ uv sync
 ### Run the App
 
 **Linux / macOS:**
+
 ```bash
 make app
 ```
 
 **Windows (PowerShell):**
+
 ```powershell
 uv run python -m streamlit run src/ultralytics_vision/app.py
 ```
@@ -65,11 +61,11 @@ Open **http://localhost:8501** in your browser.
 
 The web app has 3 tabs:
 
-| Tab | Description |
-|-----|-------------|
-| **📤 Upload Image** | Upload any image from your computer |
-| **🖼️ Sample Gallery** | Test with pre-loaded sample images |
-| **📷 Camera** | Take a photo with your webcam |
+| Tab                           | Description                         |
+| ----------------------------- | ----------------------------------- |
+| **📤 Upload Image**     | Upload any image from your computer |
+| **🖼️ Sample Gallery** | Test with pre-loaded sample images  |
+| **📷 Camera**           | Take a photo with your webcam       |
 
 #### Running the Web App
 
@@ -83,6 +79,7 @@ make app
 # Or directly
 uv run streamlit run src/ultralytics_vision/app.py
 ```
+
 </details>
 
 <details>
@@ -94,6 +91,7 @@ uv run python -m streamlit run src/ultralytics_vision/app.py
 ```
 
 > **Note:** If you get "Access denied" error, try running PowerShell as Administrator or add the `.venv` folder to Windows Defender exclusions.
+
 </details>
 
 ---
@@ -111,6 +109,7 @@ make webcam
 # Or with options
 uv run python -m ultralytics_vision webcam --model yolov8s --confidence 0.6
 ```
+
 </details>
 
 <details>
@@ -122,6 +121,7 @@ uv run python -m ultralytics_vision webcam
 # With options
 uv run python -m ultralytics_vision webcam --model yolov8s --confidence 0.6
 ```
+
 </details>
 
 Press **`q`** to quit webcam detection.
@@ -184,6 +184,7 @@ The project includes a gallery of sample images for testing. Download them with:
 ```bash
 uv run python scripts/download_samples.py
 ```
+
 </details>
 
 <details>
@@ -192,6 +193,7 @@ uv run python scripts/download_samples.py
 ```powershell
 uv run python scripts/download_samples.py
 ```
+
 </details>
 
 ### Sample Categories
@@ -213,13 +215,13 @@ You can also add your own images to these folders!
 
 ## Available Models
 
-| Model | Speed | Accuracy | Parameters | Best For |
-|-------|-------|----------|------------|----------|
-| `yolov8n` | ⚡⚡⚡⚡⚡ | ★★☆☆☆ | ~3.2M | Real-time, low resources |
-| `yolov8s` | ⚡⚡⚡⚡ | ★★★☆☆ | ~11.2M | Good balance |
-| `yolov8m` | ⚡⚡⚡ | ★★★★☆ | ~25.9M | General use |
-| `yolov8l` | ⚡⚡ | ★★★★☆ | ~43.7M | High accuracy |
-| `yolov8x` | ⚡ | ★★★★★ | ~68.2M | Maximum accuracy |
+| Model       | Speed      | Accuracy   | Parameters | Best For                 |
+| ----------- | ---------- | ---------- | ---------- | ------------------------ |
+| `yolov8n` | ⚡⚡⚡⚡⚡ | ★★☆☆☆ | ~3.2M      | Real-time, low resources |
+| `yolov8s` | ⚡⚡⚡⚡   | ★★★☆☆ | ~11.2M     | Good balance             |
+| `yolov8m` | ⚡⚡⚡     | ★★★★☆ | ~25.9M     | General use              |
+| `yolov8l` | ⚡⚡       | ★★★★☆ | ~43.7M     | High accuracy            |
+| `yolov8x` | ⚡         | ★★★★★ | ~68.2M     | Maximum accuracy         |
 
 **Tip:** Start with `yolov8n` for testing, use `yolov8m` or higher for production.
 
@@ -229,15 +231,15 @@ You can also add your own images to these folders!
 
 ### Commands Reference
 
-| Task | Linux/macOS | Windows (PowerShell) |
-|------|-------------|----------------------|
-| Install deps | `make dev` | `uv sync` |
-| Run app | `make app` | `uv run python -m streamlit run src/ultralytics_vision/app.py` |
-| Webcam | `make webcam` | `uv run python -m ultralytics_vision webcam` |
-| Run tests | `make test` | `uv run pytest` |
-| Run linter | `make lint` | `uv run ruff check src tests` |
-| Format code | `make format` | `uv run ruff format src tests` |
-| Clean cache | `make clean` | Remove `.venv`, `__pycache__`, `.pytest_cache` manually |
+| Task         | Linux/macOS     | Windows (PowerShell)                                             |
+| ------------ | --------------- | ---------------------------------------------------------------- |
+| Install deps | `make dev`    | `uv sync`                                                      |
+| Run app      | `make app`    | `uv run python -m streamlit run src/ultralytics_vision/app.py` |
+| Webcam       | `make webcam` | `uv run python -m ultralytics_vision webcam`                   |
+| Run tests    | `make test`   | `uv run pytest`                                                |
+| Run linter   | `make lint`   | `uv run ruff check src tests`                                  |
+| Format code  | `make format` | `uv run ruff format src tests`                                 |
+| Clean cache  | `make clean`  | Remove `.venv`, `__pycache__`, `.pytest_cache` manually    |
 
 ### Running Tests
 
@@ -311,19 +313,19 @@ YOLOv8 detects **80 object classes** from the COCO dataset:
 <details>
 <summary><b>View all classes</b></summary>
 
-| Category | Classes |
-|----------|---------|
-| **People** | person |
-| **Vehicles** | bicycle, car, motorcycle, airplane, bus, train, truck, boat |
-| **Animals** | bird, cat, dog, horse, sheep, cow, elephant, bear, zebra, giraffe |
-| **Accessories** | backpack, umbrella, handbag, tie, suitcase |
-| **Sports** | frisbee, skis, snowboard, sports ball, kite, baseball bat, baseball glove, skateboard, surfboard, tennis racket |
-| **Kitchen** | bottle, wine glass, cup, fork, knife, spoon, bowl |
-| **Food** | banana, apple, sandwich, orange, broccoli, carrot, hot dog, pizza, donut, cake |
-| **Furniture** | chair, couch, potted plant, bed, dining table, toilet |
-| **Electronics** | tv, laptop, mouse, remote, keyboard, cell phone |
-| **Appliances** | microwave, oven, toaster, sink, refrigerator |
-| **Other** | book, clock, vase, scissors, teddy bear, hair drier, toothbrush |
+| Category              | Classes                                                                                                         |
+| --------------------- | --------------------------------------------------------------------------------------------------------------- |
+| **People**      | person                                                                                                          |
+| **Vehicles**    | bicycle, car, motorcycle, airplane, bus, train, truck, boat                                                     |
+| **Animals**     | bird, cat, dog, horse, sheep, cow, elephant, bear, zebra, giraffe                                               |
+| **Accessories** | backpack, umbrella, handbag, tie, suitcase                                                                      |
+| **Sports**      | frisbee, skis, snowboard, sports ball, kite, baseball bat, baseball glove, skateboard, surfboard, tennis racket |
+| **Kitchen**     | bottle, wine glass, cup, fork, knife, spoon, bowl                                                               |
+| **Food**        | banana, apple, sandwich, orange, broccoli, carrot, hot dog, pizza, donut, cake                                  |
+| **Furniture**   | chair, couch, potted plant, bed, dining table, toilet                                                           |
+| **Electronics** | tv, laptop, mouse, remote, keyboard, cell phone                                                                 |
+| **Appliances**  | microwave, oven, toaster, sink, refrigerator                                                                    |
+| **Other**       | book, clock, vase, scissors, teddy bear, hair drier, toothbrush                                                 |
 
 </details>
 
@@ -353,14 +355,14 @@ The first run downloads YOLO weights (~6-140MB depending on model). This only ha
 
 ## Tech Stack
 
-| Component | Technology |
-|-----------|------------|
-| **Deep Learning** | [Ultralytics YOLOv8](https://github.com/ultralytics/ultralytics) |
-| **Computer Vision** | OpenCV |
-| **Web Framework** | Streamlit |
-| **Package Manager** | uv |
-| **Linting** | Ruff |
-| **Testing** | pytest |
+| Component                 | Technology                                                    |
+| ------------------------- | ------------------------------------------------------------- |
+| **Deep Learning**   | [Ultralytics YOLOv8](https://github.com/ultralytics/ultralytics) |
+| **Computer Vision** | OpenCV                                                        |
+| **Web Framework**   | Streamlit                                                     |
+| **Package Manager** | uv                                                            |
+| **Linting**         | Ruff                                                          |
+| **Testing**         | pytest                                                        |
 
 ---
 
@@ -381,5 +383,7 @@ MIT License - see [LICENSE](LICENSE) for details.
 ## Author
 
 **Your Name**
-- GitHub: [@username](https://github.com/username)
-- LinkedIn: [Your Name](https://linkedin.com/in/yourname)
+
+- GitHub: [@](https://github.com/username)Lamg222
+- LinkedIn: www.linkedin.com/in/mendezgasca
+- Correo: alberto_22295@hotmail.com
